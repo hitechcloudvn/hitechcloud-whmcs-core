@@ -1,0 +1,2 @@
+Copied from https://github.com/hitechcloudvn/hitechcloud-sdk (sdk/php) at commit deb6ccdb75cfaf7b9ee40c529813510f8b7612cc.
+Refresh with bin/fetch-sdk.sh <commit>.

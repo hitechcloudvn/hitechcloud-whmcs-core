@@ -1,0 +1,9 @@
+parameters:
+    level: 6
+    paths:
+        - modules/addons/hitechcloud
+    excludePaths:
+        - modules/addons/hitechcloud/vendor
+    bootstrapFiles:
+        - stubs/whmcs.php
+    treatPhpDocTypesAsCertain: false

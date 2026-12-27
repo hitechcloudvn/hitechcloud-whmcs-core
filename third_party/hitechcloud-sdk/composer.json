@@ -1,0 +1,33 @@
+{
+    "name": "hitechcloud/sdk",
+    "description": "Official PHP SDK for the HiTechCloud User API",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "HiTechCloud",
+            "email": "support@hitechcloud.vn"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "guzzlehttp/guzzle": "^7.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "HiTechCloud\\SDK\\": "src/"
+        },
+        "files": [
+            "src/Exceptions.php"
+        ]
+    },
+    "minimum-stability": "stable",
+    "homepage": "https://developers.hitechcloud.vn/sdk",
+    "keywords": [
+        "hitechcloud",
+        "api",
+        "sdk",
+        "cloud"
+    ],
+    "version": "2.1.0"
+}

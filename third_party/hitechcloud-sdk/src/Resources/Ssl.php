@@ -1,0 +1,55 @@
+<?php
+
+namespace HiTechCloud\SDK\Resources;
+
+class Ssl extends BaseResource
+{
+    /**
+     * List certificates
+     */
+    public function list(array $params = []): array
+    {
+        return $this->http->get('/certificate', $params);
+    }
+
+    /**
+     * Get certificate
+     */
+    public function get(int $certId): array
+    {
+        return $this->http->get('/certificate/' . $certId);
+    }
+
+    /**
+     * Get certificate CRT
+     */
+    public function getCrt(int $certId): array
+    {
+        return $this->http->get('/certificate/' . $certId . '/crt');
+    }
+
+    /**
+     * List SSL orders
+     */
+    public function listOrders(array $params = []): array
+    {
+        return $this->http->get('/certificate/order', $params);
+    }
+
+    /**
+     * Create SSL order
+     */
+    public function createOrder(array $data): array
+    {
+        return $this->http->post('/certificate/order', $data);
+    }
+
+    /**
+     * Get order software
+     */
+    public function getOrderSoftware(int $productId): array
+    {
+        return $this->http->get('/certificate/order/' . $productId . '/software');
+    }
+
+}
