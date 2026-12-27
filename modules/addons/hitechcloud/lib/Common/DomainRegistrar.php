@@ -268,13 +268,44 @@ class DomainRegistrar
         return null;
     }
 
+    /**
+     * Registrar lock state: true locked, false unlocked, null unknown.
+     * The User API answers {"success": true, "registrar_lock": ...}; older/alternative shapes
+     * (reglock, lock, locked, status) are still accepted.
+     */
     public function isLocked(int $id): ?bool
     {
         $res = $this->api->run('GET /domain/' . $id . '/reglock', fn ($sdk) => $sdk->domains->getRegLock($id));
-        foreach (['reglock', 'lock', 'locked', 'status'] as $k) {
-            if (array_key_exists($k, $res)) {
-                return in_array(strtolower((string) json_encode($res[$k])), ['true', '1', '"1"', '"true"', '"locked"', '"on"'], true);
+
+        return self::lockState(is_array($res) ? $res : []);
+    }
+
+    /** @param array<string, mixed> $res */
+    public static function lockState(array $res): ?bool
+    {
+        foreach (['registrar_lock', 'registrarLock', 'reglock', 'lock', 'locked', 'status'] as $k) {
+            if (!array_key_exists($k, $res)) {
+                continue;
             }
+            $v = $res[$k];
+            if (is_array($v)) {
+                $v = $v['value'] ?? $v['status'] ?? null;
+            }
+            if ($v === null || $v === '') {
+                return null;
+            }
+            if (is_bool($v)) {
+                return $v;
+            }
+            $s = strtolower(trim((string) (is_scalar($v) ? $v : '')));
+            if (in_array($s, ['1', 'true', 'locked', 'lock', 'on', 'yes', 'enabled'], true)) {
+                return true;
+            }
+            if (in_array($s, ['0', 'false', 'unlocked', 'unlock', 'off', 'no', 'disabled'], true)) {
+                return false;
+            }
+
+            return null;
         }
 
         return null;

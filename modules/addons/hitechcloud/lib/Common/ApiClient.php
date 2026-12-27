@@ -24,7 +24,7 @@ use HiTechCloud\SDK\TwoFactorRequiredException;
  */
 class ApiClient
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
 
     private HiTechCloud $sdk;
     private Credentials $credentials;

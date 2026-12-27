@@ -19,7 +19,7 @@ use HiTechCloud\Reseller\Redactor;
  */
 final class ClientFactory
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
 
     /** @var mixed Guzzle handler injected by tests */
     private static $handler = null;

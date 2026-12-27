@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiTechCloud\Reseller\Tests;
 
 use HiTechCloud\Reseller\BillingCycle;
+use HiTechCloud\Reseller\DomainRegistrar;
 use HiTechCloud\Reseller\Environment;
 use HiTechCloud\Reseller\Pricing;
 use HiTechCloud\Reseller\Redactor;
@@ -59,5 +60,21 @@ final class CommonTest extends TestCase
         self::assertFalse(StatusMap::isFinal(StatusMap::service('Suspended')));
         $f = StatusMap::domainFlags('Expired');
         self::assertTrue($f['expired']);
+    }
+
+    public function testRegistrarLockStateReadsUserApiShape(): void
+    {
+        // GET /domain/@id/reglock answers {"success": true, "registrar_lock": ...}
+        self::assertTrue(DomainRegistrar::lockState(['success' => true, 'registrar_lock' => true]));
+        self::assertTrue(DomainRegistrar::lockState(['success' => true, 'registrar_lock' => '1']));
+        self::assertTrue(DomainRegistrar::lockState(['success' => true, 'registrar_lock' => 'locked']));
+        self::assertFalse(DomainRegistrar::lockState(['success' => true, 'registrar_lock' => false]));
+        self::assertFalse(DomainRegistrar::lockState(['success' => true, 'registrar_lock' => '0']));
+        self::assertFalse(DomainRegistrar::lockState(['success' => true, 'registrar_lock' => 0]));
+        self::assertNull(DomainRegistrar::lockState(['success' => true, 'registrar_lock' => null]));
+        self::assertNull(DomainRegistrar::lockState(['success' => true]), 'success alone says nothing about the lock');
+        // older shapes stay accepted
+        self::assertTrue(DomainRegistrar::lockState(['reglock' => true]));
+        self::assertFalse(DomainRegistrar::lockState(['lock' => 'unlocked']));
     }
 }
