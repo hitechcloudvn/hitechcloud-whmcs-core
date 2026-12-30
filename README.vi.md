@@ -1,14 +1,18 @@
-# HiTechCloud Reseller core cho WHMCS
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Reseller Core cho WHMCS: Addon WHMCS mà mọi module đại lý HiTechCloud đều cần: đăng nhập, nhập sản phẩm, đồng bộ"></p>
 
-[English](README.md)
+# HiTechCloud Reseller Core cho WHMCS
 
-Addon `hitechcloud` cho WHMCS 8.x, là nền chung của mọi module đại lý HiTechCloud: giữ thông tin
-đăng nhập HiTechCloud, gọi **User API** công khai của my.hitechcloud.vn qua SDK PHP chính thức
-([hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk)), nhập sản phẩm theo hệ số
-markup và đồng bộ WHMCS với dịch vụ upstream.
+[English](README.md) · **Tiếng Việt**
 
-Các module cấp phát và module tên miền (mỗi nhóm dịch vụ một repository, xem bên dưới) cần addon
-này.
+Addon `hitechcloud` cho WHMCS 8.x. Addon giữ thông tin đăng nhập HiTechCloud, gọi User API công khai của [my.hitechcloud.vn](https://my.hitechcloud.vn) qua SDK PHP chính thức [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk), nhập sản phẩm theo markup và đồng bộ dịch vụ mỗi ngày. Các module cấp phát và registrar, mỗi nhóm dịch vụ một repo, đều cần addon này.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-whmcs-core-vi.pptx), [PDF](docs/presentation/hitechcloud-whmcs-core-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Addon lõi cung cấp những gì: Thông tin đăng nhập; Nhập sản phẩm; Đồng bộ hằng ngày; Production hoặc OTE; Nhật ký API; Mỗi dịch vụ một đơn"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Kết nối → Nhập sản phẩm → Mở bán → Đồng bộ"></p>
 
 ## Chức năng
 
@@ -60,7 +64,7 @@ Từ mã nguồn: `composer install` ở thư mục gốc repository sẽ cài v
 | hitechcloud-whmcs-services | `hitechcloud_services` | Mọi sản phẩm đặt được khác (chung) |
 | hitechcloud-whmcs-domains | registrar `hitechcloud` | Tên miền |
 
-## Xử lý trung thực
+## Cách lõi xử lý
 
 User API là API của khách hàng, không phải hệ thống quản trị đại lý. Module không bao giờ báo
 thành công cho việc không xảy ra:
@@ -84,3 +88,7 @@ Test chạy với HTTP handler giả lập và SQLite, không cần mạng.
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)

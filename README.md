@@ -1,15 +1,18 @@
-# HiTechCloud Reseller core for WHMCS
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Reseller Core for WHMCS: The WHMCS addon every HiTechCloud reseller module needs: credentials, import, sync"></p>
 
-[Tiếng Việt](README.vi.md)
+# HiTechCloud Reseller Core for WHMCS
 
-Addon module `hitechcloud` for WHMCS 8.x. It is the shared base of every HiTechCloud reseller
-module: it holds your HiTechCloud credentials, talks to the public **User API** of
-my.hitechcloud.vn through the official PHP SDK
-([hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk)), imports products with your
-markup and keeps WHMCS in step with the upstream services.
+**English** · [Tiếng Việt](README.vi.md)
 
-The provisioning and registrar modules (one repository per service group, see below) need this
-addon.
+Addon module `hitechcloud` for WHMCS 8.x. It keeps your HiTechCloud credentials, talks to the public User API of [my.hitechcloud.vn](https://my.hitechcloud.vn) through the official PHP SDK [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk), imports products with your markup and syncs services every day. The provisioning and registrar modules, one repository per service group, need this addon.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-whmcs-core-en.pptx), [PDF](docs/presentation/hitechcloud-whmcs-core-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the core addon provides: Credentials; Product import; Daily sync; Production or OTE; API log; One order per service"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Connect → Import → Sell → Sync"></p>
 
 ## Features
 
@@ -62,13 +65,13 @@ From source: `composer install` in the repository root installs into
 | hitechcloud-whmcs-services | `hitechcloud_services` | Any other orderable product (generic) |
 | hitechcloud-whmcs-domains | registrar `hitechcloud` | Domains |
 
-## Honest behaviour
+## How the core behaves
 
 The User API is a customer API, not a reseller back office. The modules never report success for
 something that did not happen:
 
 1. There is no suspend route: suspend is local, optionally powering the service off upstream.
-2. Terminate sends a cancellation request (end of period or immediate) — the provider confirms it.
+2. Terminate sends a cancellation request (end of period or immediate); the provider confirms it.
 3. Orders are paid from your HiTechCloud credit; if the payment fails the WHMCS action fails and a
    retry pays the same invoice (never a second order).
 4. Errors returned with HTTP 200 and an `error` key are treated as errors.
@@ -86,3 +89,7 @@ Tests run against a mocked HTTP handler and SQLite; no network access.
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
